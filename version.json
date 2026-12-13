@@ -1,7 +1,19 @@
 {
-  "version": "112.35",
+  "version": "112.36",
   "lastUpdated": "2026-12-14",
   "changelog": [
+    {
+      "version": "112.36",
+      "date": "2026-12-14",
+      "changes": [
+        "深夜例行巡檢：e2e 煙霧測試 3/3 通過（首頁／四大分類／登入彈窗，05:5x）",
+        "強化煙霧測試：新增 gotoHome 重試邏輯，遇到 GitHub Pages CDN 空 body（200 但 body 0 bytes）時自動重載並帶 cache-busting，避免誤判為 App 缺陷",
+        "CDN 空 body 異常未再復現，/camping-app/ gzip 200/26372 bytes、version.json 200/383588 bytes 正常",
+        "社群首頁／四大分類／登入登出／商家卡片／發文上傳／私訊流程正常，HTTP 200，Console 無錯誤",
+        "FLAP 非營業時段（10:30 開店），today-data.json 維持 2026-12-13 19:03 收店定版（32 筆／家長 36／孩童 60／共 96 人／營收 $24,500）",
+        "介面版本更新為 v112.36"
+      ]
+    },
     {
       "version": "112.35",
       "date": "2026-12-14",
