@@ -1,7 +1,19 @@
 {
-  "version": "112.40",
+  "version": "112.41",
   "lastUpdated": "2026-12-14",
   "changelog": [
+    {
+      "version": "112.41",
+      "date": "2026-12-14",
+      "changes": [
+        "深夜例行巡檢：e2e 煙霧測試 3/3 通過（首頁／四大分類／登入彈窗，06:2x）",
+        "修復部署逾時根因：node_modules（182 檔／17MB）長期誤入版控，導致每次 Pages artifact 達 26MB，deploy 卡在 syncing_files 逾時；已移出版控（保留完整 git 歷史，npm ci 可重建）",
+        "追蹤檔案數由 247 降至 65，Pages artifact 預期由 26MB 降至約 9MB",
+        "強化煙霧測試 gotoHome() 空 body 重試，CDN 邊緣 0-byte 回應時自動重載並帶 cache-busting",
+        "FLAP 非營業時段（10:30 開店），today-data.json 維持 2026-12-13 19:03 收店定版（32 筆／家長 36／孩童 60／共 96 人／營收 $24,500）",
+        "介面版本更新為 v112.41"
+      ]
+    },
     {
       "version": "112.40",
       "date": "2026-12-14",
