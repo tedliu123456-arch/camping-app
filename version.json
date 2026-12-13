@@ -1,7 +1,19 @@
 {
-  "version": "112.33",
+  "version": "112.34",
   "lastUpdated": "2026-12-14",
   "changelog": [
+    {
+      "version": "112.34",
+      "date": "2026-12-14",
+      "changes": [
+        "深夜例行巡檢：e2e 煙霧測試 3/3 通過（首頁／四大分類／登入彈窗，05:3x）",
+        "處理 CDN 空 body 異常：以空 commit 觸發重新部署（run 49166771829），重生 gzip 變體後首頁/分類/登入測試恢復通過",
+        "仍觀察到部分路徑（version.json、部分 png）回應 200 但 body 0 bytes，etag 尾碼為 -0；同一路徑其他時刻正常，判定為 Pages CDN 邊緣節點快取異常",
+        "artifact 內 version.json 為 381979 bytes 完整內容，raw.githubusercontent 亦正常，App 頁面本身不受影響（index.html gzip 26372 bytes 正常）",
+        "FLAP 非營業時段（10:30 開店），today-data.json 維持 2026-12-13 19:03 收店定版（32 筆／家長 36／孩童 60／共 96 人／營收 $24,500）",
+        "介面版本更新為 v112.34"
+      ]
+    },
     {
       "version": "112.33",
       "date": "2026-12-14",
