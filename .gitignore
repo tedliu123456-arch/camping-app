@@ -1,2 +1,5 @@
 test-results/
 playwright-report/
+
+# 依賴套件（由 npm ci 重建，不需進版控）
+node_modules/
