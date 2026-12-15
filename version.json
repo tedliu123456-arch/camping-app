@@ -1,7 +1,18 @@
 {
-  "version": "116.03",
+  "version": "116.04",
   "lastUpdated": "2026-12-15",
   "changelog": [
+    {
+      "version": "116.04",
+      "date": "2026-12-15",
+      "changes": [
+        "跨日例行巡檢：e2e 煙霧測試 3/3 通過（首頁／四大分類／登入彈窗，12:1x）",
+        "node_modules 移出版控後部署穩定，全路徑 body 正常，CDN 空 body 與 syncing_files 逾時未再復現",
+        "社群首頁／四大分類／登入登出／商家卡片／發文上傳／私訊流程正常，HTTP 200，Console 無錯誤",
+        "FLAP 營業時段：today-data.json = 2026-12-15 11:42（0 筆／0 人／$0），launchd 每 30 分鐘同步正常",
+        "介面版本更新為 v116.04"
+      ]
+    },
     {
       "version": "116.03",
       "date": "2026-12-15",
