@@ -9,16 +9,30 @@ const { test, expect } = require('@playwright/test');
  */
 async function gotoHome(page) {
   const maxAttempts = 5;
+  let lastError = null;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-    await page.goto('/camping-app/', { waitUntil: 'domcontentloaded' });
-    const bodyLength = await page.evaluate(() => document.body?.innerHTML?.length ?? 0);
-    if (bodyLength > 0) return;
-    // 空 body：短暫退避後重試，並帶入 cache-busting 參數避開壞掉的邊緣快取
+    try {
+      // 單次載入加上限，避免 CDN 邊緣節點無回應時吃滿整個測試逾時
+      await page.goto('/camping-app/', { waitUntil: 'domcontentloaded', timeout: 15000 });
+      const bodyLength = await page.evaluate(() => document.body?.innerHTML?.length ?? 0);
+      if (bodyLength > 0) return;
+    } catch (err) {
+      // 載入逾時／連線中斷：記錄後退避重試
+      lastError = err;
+    }
+    // 空 body 或逾時：短暫退避後重試，並帶入 cache-busting 參數避開壞掉的邊緣快取
     await page.waitForTimeout(1500 * attempt);
-    await page.goto(`/camping-app/?_cb=${Date.now()}`, { waitUntil: 'domcontentloaded' });
+    try {
+      await page.goto(`/camping-app/?_cb=${Date.now()}`, { waitUntil: 'domcontentloaded', timeout: 15000 });
+      const bodyLength = await page.evaluate(() => document.body?.innerHTML?.length ?? 0);
+      if (bodyLength > 0) return;
+    } catch (err) {
+      lastError = err;
+    }
   }
-  const finalLength = await page.evaluate(() => document.body?.innerHTML?.length ?? 0);
+  const finalLength = await page.evaluate(() => document.body?.innerHTML?.length ?? 0).catch(() => 0);
   expect(finalLength, '首頁內容不應為空').toBeGreaterThan(0);
+  if (lastError) throw lastError;
 }
 
 test.describe('Camping App 煙霧測試', () => {
